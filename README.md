@@ -79,3 +79,6 @@ docker compose --profile full up --build -d
 - 정상 구매 승인 정책 단위 테스트
 
 문서: [API 계약](docs/API.md), [구조와 업무 규칙](docs/ARCHITECTURE.md), [과제 안내](docs/ASSIGNMENT.md), [일반 요청 예시](requests/demo.http).
+
+## 문제
+- invoice문제 없는거 같음
