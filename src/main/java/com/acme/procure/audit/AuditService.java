@@ -20,12 +20,12 @@ public class AuditService {
         actor.id(),
         action,
         resource);
-  }
+  } // 기록 저장하기
 
   public List<Map<String, Object>> list(Actor actor) {
     return jdbc.queryForList(
         "SELECT id,actor_id,action,resource_id,created_at FROM audit_event WHERE organization_id=?"
             + " ORDER BY id DESC LIMIT 100",
         actor.organizationId());
-  }
+  } // 조직이 actor의 id인 기록 확인
 }

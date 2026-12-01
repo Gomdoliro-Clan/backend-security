@@ -12,10 +12,10 @@ public class AuditController {
 
   public AuditController(AuditService service) {
     this.service = service;
-  }
+  } // 조직 id 불러오기
 
   @GetMapping
-  @PreAuthorize("hasRole('MANAGER')")
+  @PreAuthorize("hasRole('MANAGER')") // 메니저만 가능
   public List<Map<String, Object>> list() {
     return service.list(Actor.current());
   }
