@@ -27,15 +27,15 @@ public class SupplierController {
   }
 
   @PostMapping
-  @PreAuthorize("hasAnyRole('ANALYST','BUYER','MANAGER')")
-  public Map<String, UUID> create(@Valid @RequestBody SupplierRequest request) {
+  @PreAuthorize("hasAnyRole('ANALYST','BUYER','MANAGER')") // ANALYST','BUYER','MANAGER중에 한명인지 조회
+  public Map<String, UUID> create(@Valid @RequestBody SupplierRequest request) { // request의 조건에 맞아야 생성가환
     return Map.of("id", service.create(Actor.current(), request));
   }
 
   @GetMapping(value = "/export.csv", produces = "text/csv")
   public ResponseEntity<String> export() {
-    return ResponseEntity.ok()
-        .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=suppliers.csv")
-        .body(service.export(Actor.current()));
+    return ResponseEntity.ok() // 성공했단 신호보냄
+        .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=suppliers.csv") // 헤더에 이런거 넣음
+        .body(service.export(Actor.current())); // 바디에 저런거 넣음
   }
 }
