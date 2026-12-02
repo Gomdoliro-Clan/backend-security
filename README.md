@@ -86,4 +86,5 @@ docker compose --profile full up --build -d
 - audit는 문제 없는거 같음
 - security는 문제없는거 같음
 - document에는 문제 없는거 같음
-- catalog는 문제가 없는거 간ㄷ
+- catalog는 문제가 없는거 간다
+- organization은 문제가 없는거 같다
