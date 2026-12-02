@@ -88,3 +88,4 @@ docker compose --profile full up --build -d
 - document에는 문제 없는거 같음
 - catalog는 문제가 없는거 간다
 - organization은 문제가 없는거 같다
+- operations는 문제가 있는거 같다.
