@@ -21,7 +21,7 @@ public class DocumentService {
   }
 
   public String preview(long id) {
-    var row = repository.rendition(id);
-    return row.get("title") + "\n\n" + row.get("body");
+    var row = repository.rendition(id); // 조직 id는 안 넘기고 문서 id로 미리보기 조회
+    return row.get("title") + "\n\n" + row.get("body"); // 제목과 본문 사이에 빈 줄 하나 넣어서 반환
   }
 }

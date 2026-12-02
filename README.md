@@ -85,3 +85,4 @@ docker compose --profile full up --build -d
 - supplier에 문제가 존제함
 - audit는 문제 없는거 같음
 - security는 문제없는거 같음
+- document에는 문제 없는거 같음
