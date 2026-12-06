@@ -15,6 +15,7 @@ public class ReportExportService {
     this.query = query;
   }
 
+  // 내 조직의 보고서 정의를 찾고 저장된 dimension으로 집계한 결과를 label, amount 열의 CSV로 만들기
   public String export(Actor actor, UUID id) {
     var definition = definitions.get(actor.organizationId(), id);
     return CsvWriter.write(
