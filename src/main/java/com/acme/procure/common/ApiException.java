@@ -10,6 +10,10 @@ public class ApiException extends RuntimeException {
     this.status = status;
   }
 
+  /**
+   * http상태코드 반환해주기
+   * @return http
+   */
   public HttpStatus status() {
     return status;
   }
