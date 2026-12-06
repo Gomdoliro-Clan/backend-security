@@ -20,8 +20,8 @@ public class DocumentService {
     return repository.get(actor.organizationId(), id);
   }
 
-  public String preview(long id) {
-    var row = repository.rendition(id);
-    return row.get("title") + "\n\n" + row.get("body");
+  public String preview(Actor actor, long id) {
+    var row = repository.rendition(actor.organizationId(), id); // 내 조직 id와 문서 id로 미리보기 조회
+    return row.get("title") + "\n\n" + row.get("body"); // 제목과 본문 사이에 빈 줄 하나 넣어서 반환
   }
 }

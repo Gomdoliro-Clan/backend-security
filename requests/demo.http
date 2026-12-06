@@ -1,5 +1,4 @@
 @base = http://127.0.0.1:18080
-@token = paste-accessToken-here
 
 ### 상태 확인
 GET {{base}}/api/health
@@ -9,6 +8,13 @@ POST {{base}}/api/auth/login
 Content-Type: application/json
 
 {"email":"analyst@hanul.example","password":"Analyst-lab-2026!"}
+
+> {%
+  client.global.clear("token");
+  if (response.status === 200 && response.body.accessToken) {
+    client.global.set("token", response.body.accessToken);
+  }
+%}
 
 ### 현재 사용자
 GET {{base}}/api/auth/me
@@ -44,4 +50,3 @@ POST {{base}}/api/portal/rfqs/hanul-office-2026/quotes
 Content-Type: application/json
 
 {"supplierName":"온유 사무용품","contactEmail":"sales@example.test","total":180000,"preferences":{"locale":"ko-KR"}}
-

@@ -17,10 +17,11 @@ public class DocumentRepository {
     return jdbc.queryForList(
         "SELECT id,title,kind,created_at FROM document WHERE organization_id=? ORDER BY id DESC"
             + " LIMIT 100",
-        org);
+        org); // 조직 아이디가 org인 기록 최대 100개 확인
   }
 
   public Map<String, Object> get(UUID org, long id) {
+    // 조직 id와 문서 id가 둘 다 맞는 문서만 가져옴
     return jdbc
         .queryForList(
             "SELECT id,title,kind,body FROM document WHERE organization_id=? AND id=?", org, id)
@@ -29,11 +30,11 @@ public class DocumentRepository {
         .orElseThrow(ApiException::missing);
   }
 
-  public Map<String, Object> rendition(long id) {
+  public Map<String, Object> rendition(UUID org, long id) {
     return jdbc
-        .queryForList("SELECT title,body FROM document WHERE id=? AND archived=false", id)
+        .queryForList("SELECT title,body FROM document WHERE organization_id=? AND id=? AND archived=false", org, id)
         .stream()
         .findFirst()
         .orElseThrow(ApiException::missing);
-  }
+  } // 내 조직의 보관되지 않은 문서의 제목과 본문을 가져옴
 }

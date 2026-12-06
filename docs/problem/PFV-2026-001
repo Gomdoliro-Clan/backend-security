@@ -1,0 +1,13 @@
+거래처 CSV 내보내기 수식 인젝션
+CWE: CWE-1236
+CVSS: 3.2 Low (CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:L/I:N/A:N)
+공급자에서 csv파일 내보내기를 할 때 수식이 적혀있다면 엑셀에서 인젝션 문제가 확인 가능하다.
+SupplierService.export()는 공급자 정보를 CsvWriter.write()에 넘기고 거기서 CsvWriter.cell()로 문자열 앞과 뒤에 큰따옴표를 앞에 넣지만
+엑셀에서는 그 큰따옴표를 자동으로 제거하여 수식이 될 수 있다.
+수식이 될가능성이 없게 만들기 위해서 원래는 쌍따옴표만 넣게 되는걸 앞에 추가로 따옴표도 넣게 해서 수식처럼 보이더라도 문자가 되게 만들었다
+판단 근거: 로그인한 사용자가 넣어야 하고 다른 사용자가 엑셀로 열어야 하며 엑셀 경고 설정에 따라 결과가 달라진다
+확인 경로: SupplierController.create() -> SupplierRepository.create() -> SupplierService.export() -> CsvWriter.cell()
+공격 전제: ANALYST, BUYER, MANAGER 중 하나로 거래처를 등록할 수 있어야 한다
+재현: 거래처 이름에 =1+1을 넣고 /api/suppliers/export.csv를 엑셀로 열면 2로 계산된다
+기대 보안 동작: 내보낸 CSV의 모든 셀 앞에 '가 붙어 =1+1은 "'=1+1"로 저장되고, 엑셀에서 수식으로 계산되지 않고 문자열로 표시된다. 거래처 등록과 CSV 내보내기 자체는 정상 동작한다.
+테스트: CsvWriterTest

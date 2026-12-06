@@ -1,0 +1,12 @@
+공개 견적 preferences 템플릿 주입으로 인한 원격 코드 실행
+CWE: CWE-917
+CVSS: 10.0 Critical (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H)
+작업폴더에서 견적 문구를 만들 때 공급사가 로그인 없이 보낸 preferences로 조직의 템플릿을 덮어쓸 수 있고 그 템플릿을 실행해서 서버에서 아무 코드나 실행할 수 있다
+그러면 DB 비밀번호 같은 서버 정보와 모든 조직의 데이터를 가져갈 수 있는 문제가 발생할 수 있다.
+그래서 PresentationOptions.resolve()에서 preferences는 locale, currency만 덮어쓸 수 있게 바꾸었다
+판단 근거: 로그인 없이 공개 API로 보낼 수 있고 서버에서 코드를 실행할 수 있다
+확인 경로: PortalController.submit() -> QuoteRepository.submit() -> QuoteDocumentWorker.run() -> PresentationOptions.resolve() -> CaptionRenderer.render()
+공격 전제: 로그인이 필요 없고 열린 입찰의 public_code만 알면 된다
+재현: preferences에 {"totalCaption":"#{7*7}"}을 넣어 견적을 내고 몇 초 뒤 접수증을 보면 caption이 49로 나온다
+기대 보안 동작: preferences의 totalCaption은 무시되고 조직 기본 캡션 템플릿만 사용되어 #{7*7}이 계산되지 않는다(49가 나오지 않음). locale, currency만 반영되고 견적 접수와 접수증 생성은 정상 동작한다.
+테스트: QuoteDocumentAssemblerTest

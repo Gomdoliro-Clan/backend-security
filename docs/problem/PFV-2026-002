@@ -1,0 +1,12 @@
+지원 번들 내부 환경 정보 노출
+CWE: CWE-497
+CVSS: 2.7 Low (CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:N/A:N)
+운영폴더에서 서포트 컨트롤러에서 매니저가 데이터베이스 주소나 서비스의 디렉터리 구조같은 취약점이 생길수 있는것들을 확인 가능하다
+원래는 데이터베이스 주소나 서비스의 디렉터리 구조도 서비스의 버전들을 포함해서 줬었는데 주소나 구조를 알면 어떤 문제가발생 가능할 수 있어서
+저걸 반환하는 코드들을 주석처리 하여 서비스의 버전들만 반환하게 만들었다
+판단 근거: 매니저 권한이 필요하고 나오는 건 DB 주소와 디렉터리 경로뿐이라 데이터를 직접 읽거나 바꿀 수는 없다
+확인 경로: SupportController.bundle()
+공격 전제: MANAGER로 로그인해야 한다
+재현: /api/support/bundle을 호출하면 databaseUrl과 workingDirectory가 나온다
+기대 보안 동작: MANAGER가 /api/support/bundle을 호출하면 service, javaVersion, databaseVersion, driver만 응답하고 databaseUrl, workingDirectory 키는 없다. MANAGER가 아니면 403으로 거부된다.
+테스트: SupportControllerTest

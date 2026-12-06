@@ -15,6 +15,18 @@ docker compose logs -f app
 
 앱 시작 및 데이터 생성 후 `http://127.0.0.1:18080/api/health`에서 `{"status":"UP"}`를 확인합니다. 별도 웹 UI 없이 REST API로 사용하는 프로젝트입니다.
 
+### macOS (Docker Desktop)
+
+Compose 네트워크는 외부 통신 차단(`internal: true`)으로 설정되어 있어 Docker Desktop에서는 공개 포트가 호스트로 연결되지 않습니다. 컨테이너 안에서는 `{"status":"UP"}`가 나오지만 호스트의 `curl`은 연결이 거부됩니다. 이 설정은 실습 안전 장치이므로 바꾸지 말고, 앱을 올린 뒤 별도 터미널에서 중계 스크립트를 실행합니다.
+
+```sh
+docker compose --profile full up --build -d
+python3 infra/demo-loopback.py   # Ctrl-C로 종료
+```
+
+스크립트가 `127.0.0.1:18080`을 앱 컨테이너 안의 18080으로 중계합니다. Docker Desktop의 `desktop-linux` 컨텍스트를 사용합니다.
+스크립트가 켜진 상태에서 Compose를 다시 올리면 `bind: address already in use` 오류가 납니다. 스크립트를 먼저 종료하고 Compose를 올린 뒤 다시 실행합니다.
+
 ```sh
 curl -s http://127.0.0.1:18080/api/auth/login \
   -H 'Content-Type: application/json' \
@@ -45,6 +57,7 @@ docker compose up -d db
 ```
 
 Windows에서는 `mvnw.cmd`를 사용합니다. 전체 Docker 실행과 개발 실행은 동일한 앱 포트를 사용하므로 동시에 실행하지 않습니다.
+`./mvnw verify`의 테스트는 DB 없이 실행됩니다. Docker Desktop(macOS)에서는 위와 같은 이유로 DB 포트 `55438`에 호스트에서 접속할 수 없으므로 `./mvnw spring-boot:run` 대신 Docker 실행을 사용합니다.
 macOS에서 `LC_ALL=C` 때문에 한글 경로가 `???`로 바뀌면 `LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 ./mvnw verify`로 실행합니다.
 
 | 설정 | 기본값 | 용도 |
