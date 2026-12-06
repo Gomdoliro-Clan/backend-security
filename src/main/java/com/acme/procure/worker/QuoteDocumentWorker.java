@@ -17,13 +17,16 @@ public class QuoteDocumentWorker {
     this.assembler = assembler;
   }
 
+  // 2000ms 간격으로 대기 중인 견적을 가져와 문서 만들기
   @Scheduled(fixedDelayString = "${lab.worker-delay-ms}")
   public void run() {
     for (var quote : quotes.claim()) {
       UUID id = (UUID) quote.get("id");
       try {
+        // 문구를 저장하고 READY로 바꾸기
         quotes.complete(id, assembler.assemble(quote));
       } catch (Exception e) {
+        // 실패하면 FAILED로 바꾸고 예외 이름만 로그에 남기기
         quotes.fail(id);
         LOG.warn("Quote document failed for {}: {}", id, e.getClass().getSimpleName());
       }

@@ -11,7 +11,9 @@ public class CaptionRenderer {
   private final SpelExpressionParser expressions = new SpelExpressionParser();
 
   public String render(String template, Map<String, Object> variables) {
+    // StandardEvaluationContext는 자바 클래스 호출까지 허용하는 전체 기능 모드
     StandardEvaluationContext context = new StandardEvaluationContext();
+    // supplier, total, currency를 #이름으로 쓸 수 있게 변수로 등록하기
     variables.forEach(context::setVariable);
     return expressions
         .parseExpression(template, new TemplateParserContext())

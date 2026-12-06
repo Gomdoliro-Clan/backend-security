@@ -15,6 +15,7 @@ public class PresentationProfile {
     this.json = json;
   }
 
+  // 조직의 표시 설정을 JSON에서 Map으로 읽어오기
   public Map<String, Object> load(UUID org) {
     return json.object(
         jdbc.queryForObject(

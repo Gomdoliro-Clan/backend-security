@@ -94,3 +94,4 @@ docker compose --profile full up --build -d
 - purchase는 문제가 없는거 같다
 - reporting은 문제가 있는거 같다
 - portal은 문제가 없는거 같다
+- worker는 문제가 있는거 같다
