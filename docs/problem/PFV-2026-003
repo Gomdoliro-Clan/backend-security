@@ -1,6 +1,6 @@
-sql인젝션
-CWE: 3
-CVSS: 3
+저장된 보고서 dimension을 통한 2차 SQL 인젝션
+CWE: CWE-89
+CVSS: 7.7 High (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N)
 보고서폴더에서 CSV파일 내보내기를 할 때 저장된 dimension을 아무런 확인 없이 sql에 그대로 이어 넣어서 SQL 인젝션문제가 발생 할 수 있다
 그러면 다른 조직의 데이터를 확인가능하고 정보보호를 못하게 되는 문제가 발생할 수 있다.
 그래서 AggregateQuery.execute()에서 dimension이 department, status가 아니면 오류를 내게 바꾸었다

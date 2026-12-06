@@ -1,6 +1,6 @@
-CSV인젝션
-CWE: 1
-CVSS: 1
+거래처 CSV 내보내기 수식 인젝션
+CWE: CWE-1236
+CVSS: 3.2 Low (CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:L/I:N/A:N)
 공급자에서 csv파일 내보내기를 할 때 수식이 적혀있다면 엑셀에서 인젝션 문제가 확인 가능하다.
 SupplierService.export()는 공급자 정보를 CsvWriter.write()에 넘기고 거기서 CsvWriter.cell()로 문자열 앞과 뒤에 큰따옴표를 앞에 넣지만
 엑셀에서는 그 큰따옴표를 자동으로 제거하여 수식이 될 수 있다.

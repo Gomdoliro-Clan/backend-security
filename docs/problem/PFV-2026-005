@@ -1,6 +1,6 @@
-문서 미리보기
-CWE: 5
-CVSS: 5
+문서 미리보기 조직 경계 누락 (IDOR)
+CWE: CWE-639
+CVSS: 4.3 Medium (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N)
 문서폴더에서 미리보기를 할 때 상세 조회와 달리 조직 id를 확인하지 않고 문서 id로만 찾아서 문서 번호만 바꾸면 다른 조직의 문서 제목과 본문을 볼 수 있다
 그래서 미리보기도 로그인한 사용자의 조직 id를 넘기고 DocumentRepository.rendition()에서 organization_id도 같이 확인하게 바꾸었다
 판단 근거: 가장 낮은 READER 권한으로도 되고 다른 조직 문서 내용을 볼 수 있지만 읽기만 가능하다
