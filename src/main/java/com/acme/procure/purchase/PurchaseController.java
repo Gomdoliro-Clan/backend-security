@@ -15,17 +15,20 @@ public class PurchaseController {
     this.service = service;
   }
 
+  // 현재 사용자 기준으로 구매 목록 조회하기
   @GetMapping
   public List<Map<String, Object>> list() {
     return service.list(Actor.current());
   }
 
+  // BUYER와 MANAGER만 등록 가능하며, 서비스 호출 전에 요청 본문 검증하기
   @PostMapping
   @PreAuthorize("hasAnyRole('BUYER','MANAGER')")
   public Map<String, UUID> create(@Valid @RequestBody PurchaseRequest request) {
     return Map.of("id", service.create(Actor.current(), request));
   }
 
+  // MANAGER만 경로에 지정된 구매 건의 승인을 요청할 수 있음
   @PostMapping("/{id}/approve")
   @PreAuthorize("hasRole('MANAGER')")
   public Map<String, String> approve(@PathVariable UUID id) {

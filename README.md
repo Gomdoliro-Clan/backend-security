@@ -91,3 +91,4 @@ docker compose --profile full up --build -d
 - operations는 문제가 있는거 같다.
 - common은 문제 없는거 같다
 - identity는 문제가 존재하는거 같다
+- purchase는 문제가 없는거 같다
