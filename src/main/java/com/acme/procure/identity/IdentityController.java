@@ -23,11 +23,13 @@ public class IdentityController {
 
   @GetMapping("/me")
   public Actor me() {
+    // 현재 요청에서 인증된 사용자 정보 반환하기
     return Actor.current();
   }
 
   @PostMapping("/logout")
   public Map<String, String> logout(@RequestHeader("Authorization") String header) {
+    // 앞의 "Bearer "를 빼고 이 요청에 쓰인 토큰만 폐기하기
     tokens.revoke(header.substring(7));
     return Map.of("status", "signed-out");
   }
