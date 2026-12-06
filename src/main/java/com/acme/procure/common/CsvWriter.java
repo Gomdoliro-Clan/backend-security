@@ -20,6 +20,7 @@ public final class CsvWriter {
   }
 
   private static String cell(Object value) {
+    // 값 안의 큰따옴표는 두 번 써서 셀 끝의 큰따옴표와 구분하기
     return "\"'" + String.valueOf(value == null ? "" : value).replace("\"", "\"\"") + "\"";
   }  // 인젝션 문제 발생가능 사용자가 수식을 적을 수 있는 큰 문제가 발생가능함
 }

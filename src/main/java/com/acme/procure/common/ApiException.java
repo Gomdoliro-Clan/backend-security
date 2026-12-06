@@ -6,6 +6,7 @@ public class ApiException extends RuntimeException {
   private final HttpStatus status;
 
   public ApiException(HttpStatus status, String message) {
+    // ApiErrors가 응답을 만들 때 쓸 메시지와 상태 코드 보관하기
     super(message);
     this.status = status;
   }

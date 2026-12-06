@@ -35,6 +35,7 @@ public class ApiErrors {
 
   @ExceptionHandler(Exception.class) // 저 위에것들에 속하지 않으면
   ResponseEntity<?> unexpected(Exception e) {
+    // 로그에는 예외 이름만 남기고 응답에는 내부 오류 내용 숨기기
     LOG.warn("Request failed: {}", e.getClass().getSimpleName());
     return ResponseEntity.internalServerError()
         .body(Map.of("error", "Request could not be completed"));
