@@ -1,3 +1,6 @@
+덮어쓰기
+CWE: 4
+CVSS: 4
 작업폴더에서 견적 문구를 만들 때 공급사가 로그인 없이 보낸 preferences로 조직의 템플릿을 덮어쓸 수 있고 그 템플릿을 실행해서 서버에서 아무 코드나 실행할 수 있다
 그러면 DB 비밀번호 같은 서버 정보와 모든 조직의 데이터를 가져갈 수 있는 문제가 발생할 수 있다.
 그래서 PresentationOptions.resolve()에서 preferences는 locale, currency만 덮어쓸 수 있게 바꾸었다

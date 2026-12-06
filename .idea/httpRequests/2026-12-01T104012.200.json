@@ -1,0 +1,114 @@
+[
+  {
+    "id": "e14e7ba2-f569-36e2-893c-aa29f520ee6b",
+    "name": "Supply Partner 1",
+    "contact_email": "sales1@hanul.example",
+    "category": "HARDWARE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "07b981f9-f395-3dd7-ae41-348aaaf6dac6",
+    "name": "Supply Partner 10",
+    "contact_email": "sales10@hanul.example",
+    "category": "OFFICE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "1cc53b6f-4b66-3136-a75f-501563156cac",
+    "name": "Supply Partner 11",
+    "contact_email": "sales11@hanul.example",
+    "category": "HARDWARE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "67ac4084-7199-342f-a902-3332e9657f4b",
+    "name": "Supply Partner 12",
+    "contact_email": "sales12@hanul.example",
+    "category": "OFFICE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "75bcfc4f-cac5-383c-a0e8-cd56f0880c30",
+    "name": "Supply Partner 13",
+    "contact_email": "sales13@hanul.example",
+    "category": "HARDWARE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "d35be936-308f-3c84-b2b1-465183073ce6",
+    "name": "Supply Partner 14",
+    "contact_email": "sales14@hanul.example",
+    "category": "OFFICE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "54db792a-d1c9-3739-8e01-a3692e95d3ed",
+    "name": "Supply Partner 15",
+    "contact_email": "sales15@hanul.example",
+    "category": "HARDWARE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "2d1043e8-76a0-3d81-8548-b173a7b6d58a",
+    "name": "Supply Partner 16",
+    "contact_email": "sales16@hanul.example",
+    "category": "OFFICE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "07166fd7-e2bf-3e8b-a876-f29f1a539c15",
+    "name": "Supply Partner 2",
+    "contact_email": "sales2@hanul.example",
+    "category": "OFFICE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "fddca16b-4092-332f-af1f-b5f05280c6bb",
+    "name": "Supply Partner 3",
+    "contact_email": "sales3@hanul.example",
+    "category": "HARDWARE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "23463469-71e2-3dc0-8ae4-d662b773cdc1",
+    "name": "Supply Partner 4",
+    "contact_email": "sales4@hanul.example",
+    "category": "OFFICE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "ee48e5d9-13d8-3bc7-b58a-574845c42315",
+    "name": "Supply Partner 5",
+    "contact_email": "sales5@hanul.example",
+    "category": "HARDWARE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "d0d93a89-29a5-333a-8da1-32356fbb1f0f",
+    "name": "Supply Partner 6",
+    "contact_email": "sales6@hanul.example",
+    "category": "OFFICE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "473dd117-7c0a-3f56-88d6-80094f972bd1",
+    "name": "Supply Partner 7",
+    "contact_email": "sales7@hanul.example",
+    "category": "HARDWARE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "f47edb8b-8b4a-3464-980d-0b7f46cb60a9",
+    "name": "Supply Partner 8",
+    "contact_email": "sales8@hanul.example",
+    "category": "OFFICE",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "31b67887-d5a2-3379-86d3-576e8052a1ef",
+    "name": "Supply Partner 9",
+    "contact_email": "sales9@hanul.example",
+    "category": "HARDWARE",
+    "status": "ACTIVE"
+  }
+]
