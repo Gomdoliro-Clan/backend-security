@@ -30,11 +30,11 @@ public class DocumentRepository {
         .orElseThrow(ApiException::missing);
   }
 
-  public Map<String, Object> rendition(long id) {
+  public Map<String, Object> rendition(UUID org, long id) {
     return jdbc
-        .queryForList("SELECT title,body FROM document WHERE id=? AND archived=false", id)
+        .queryForList("SELECT title,body FROM document WHERE organization_id=? AND id=? AND archived=false", org, id)
         .stream()
         .findFirst()
         .orElseThrow(ApiException::missing);
-  } // 보관되지 않은 문서의 제목과 본문을 가져옴. 상세 조회랑 달리 조직 id는 확인 안 함
+  } // 내 조직의 보관되지 않은 문서의 제목과 본문을 가져옴
 }

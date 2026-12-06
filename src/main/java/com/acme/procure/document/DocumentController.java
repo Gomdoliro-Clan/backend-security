@@ -25,6 +25,6 @@ public class DocumentController {
 
   @GetMapping(value = "/{id}/preview", produces = "text/plain")
   public String preview(@PathVariable long id) {
-    return service.preview(id); // 상세 조회랑 달리 문서 id만 넘김
+    return service.preview(Actor.current(), id); // 상세 조회처럼 로그인한 사용자 정보랑 문서 id를 같이 넘김
   }
 }

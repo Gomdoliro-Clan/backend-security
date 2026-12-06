@@ -25,7 +25,7 @@ public class IdentityService {
   public Map<String, Object> login(LoginRequest request) {
     var rows =
         jdbc.queryForList(
-            "SELECT id,password_hash,active FROM app_user WHERE email=?",
+            "SELECT id,password_hash,active FROM app_user WHERE lower(email)=lower(?)",
             request.email()); // 유저가 찾는 이메일과 유저의 이메일이 맞는지 소문자로 바꿔서 비교
     // 계정이 없어도 더미 해시로 비밀번호 비교를 거치게 하기
     String hash = rows.isEmpty() ? dummy : rows.get(0).get("password_hash").toString();
