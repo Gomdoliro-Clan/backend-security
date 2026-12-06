@@ -8,4 +8,5 @@ CVSS: 7.7 High (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N)
 확인 경로: ReportController.create() -> ReportRepository.save() -> ReportExportService.export() -> AggregateQuery.execute()
 공격 전제: ANALYST나 MANAGER로 로그인해야 한다
 재현: dimension에 (SELECT count(*) FROM app_user)를 넣어 저장하고 export.csv를 받으면 다른 조직까지 합친 사용자 수가 나온다
+기대 보안 동작: dimension이 department, status가 아니면 export.csv 요청이 400 Unsupported dimension으로 거부되고 SQL은 실행되지 않는다. department, status 보고서는 내 조직 청구서만 집계해 정상으로 내보낸다.
 테스트: ReportExportServiceTest

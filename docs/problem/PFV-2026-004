@@ -8,4 +8,5 @@ CVSS: 10.0 Critical (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H)
 확인 경로: PortalController.submit() -> QuoteRepository.submit() -> QuoteDocumentWorker.run() -> PresentationOptions.resolve() -> CaptionRenderer.render()
 공격 전제: 로그인이 필요 없고 열린 입찰의 public_code만 알면 된다
 재현: preferences에 {"totalCaption":"#{7*7}"}을 넣어 견적을 내고 몇 초 뒤 접수증을 보면 caption이 49로 나온다
+기대 보안 동작: preferences의 totalCaption은 무시되고 조직 기본 캡션 템플릿만 사용되어 #{7*7}이 계산되지 않는다(49가 나오지 않음). locale, currency만 반영되고 견적 접수와 접수증 생성은 정상 동작한다.
 테스트: QuoteDocumentAssemblerTest

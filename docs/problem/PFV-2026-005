@@ -7,4 +7,5 @@ CVSS: 4.3 Medium (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N)
 확인 경로: DocumentController.preview() -> DocumentService.preview() -> DocumentRepository.rendition()
 공격 전제: 아무 역할로나 로그인하면 된다
 재현: /api/documents/{번호}/preview의 번호만 바꾸면 미래 스튜디오 문서가 보인다
+기대 보안 동작: 다른 조직 문서 번호로 /api/documents/{번호}/preview를 요청하면 404 Resource not found가 나오고 제목과 본문이 노출되지 않는다. 내 조직 문서 미리보기는 정상 동작한다.
 테스트: DocumentPreviewTest

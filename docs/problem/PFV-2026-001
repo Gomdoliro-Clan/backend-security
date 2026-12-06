@@ -9,4 +9,5 @@ SupplierService.export()는 공급자 정보를 CsvWriter.write()에 넘기고 �
 확인 경로: SupplierController.create() -> SupplierRepository.create() -> SupplierService.export() -> CsvWriter.cell()
 공격 전제: ANALYST, BUYER, MANAGER 중 하나로 거래처를 등록할 수 있어야 한다
 재현: 거래처 이름에 =1+1을 넣고 /api/suppliers/export.csv를 엑셀로 열면 2로 계산된다
+기대 보안 동작: 내보낸 CSV의 모든 셀 앞에 '가 붙어 =1+1은 "'=1+1"로 저장되고, 엑셀에서 수식으로 계산되지 않고 문자열로 표시된다. 거래처 등록과 CSV 내보내기 자체는 정상 동작한다.
 테스트: CsvWriterTest

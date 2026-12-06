@@ -8,4 +8,5 @@ CVSS: 2.7 Low (CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:N/A:N)
 확인 경로: SupportController.bundle()
 공격 전제: MANAGER로 로그인해야 한다
 재현: /api/support/bundle을 호출하면 databaseUrl과 workingDirectory가 나온다
+기대 보안 동작: MANAGER가 /api/support/bundle을 호출하면 service, javaVersion, databaseVersion, driver만 응답하고 databaseUrl, workingDirectory 키는 없다. MANAGER가 아니면 403으로 거부된다.
 테스트: SupportControllerTest
