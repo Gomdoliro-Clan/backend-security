@@ -92,19 +92,3 @@ docker compose --profile full up --build -d
 - 정상 구매 승인 정책 단위 테스트
 
 문서: [API 계약](docs/API.md), [구조와 업무 규칙](docs/ARCHITECTURE.md), [과제 안내](docs/ASSIGNMENT.md), [일반 요청 예시](requests/demo.http).
-
-## 문제
-- invoice문제 없는거 같음
-- supplier에 문제가 존제함
-- audit는 문제 없는거 같음
-- security는 문제없는거 같음
-- document에는 문제 있는거 같음
-- catalog는 문제가 없는거 간다
-- organization은 문제가 없는거 같다
-- operations는 문제가 있는거 같다.
-- common은 문제 없는거 같다
-- identity는 문제가 존재하지 않는거 같다
-- purchase는 문제가 없는거 같다
-- reporting은 문제가 있는거 같다
-- portal은 문제가 없는거 같다
-- worker는 문제가 있는거 같다
