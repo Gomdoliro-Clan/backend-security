@@ -14,6 +14,7 @@ public class QuoteController {
     this.repository = repository;
   }
 
+  // BUYER와 MANAGER만 자기 조직에 들어온 견적 목록 조회하기
   @GetMapping
   @PreAuthorize("hasAnyRole('BUYER','MANAGER')")
   public List<Map<String, Object>> list() {
