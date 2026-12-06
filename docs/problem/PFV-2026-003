@@ -1,0 +1,8 @@
+보고서폴더에서 CSV파일 내보내기를 할 때 저장된 dimension을 아무런 확인 없이 sql에 그대로 이어 넣어서 SQL 인젝션문제가 발생 할 수 있다
+그러면 다른 조직의 데이터를 확인가능하고 정보보호를 못하게 되는 문제가 발생할 수 있다.
+그래서 AggregateQuery.execute()에서 dimension이 department, status가 아니면 오류를 내게 바꾸었다
+판단 근거: ANALYST 권한만 있으면 되고 내 조직을 넘어 다른 조직 데이터와 사용자 테이블까지 읽을 수 있다
+확인 경로: ReportController.create() -> ReportRepository.save() -> ReportExportService.export() -> AggregateQuery.execute()
+공격 전제: ANALYST나 MANAGER로 로그인해야 한다
+재현: dimension에 (SELECT count(*) FROM app_user)를 넣어 저장하고 export.csv를 받으면 다른 조직까지 합친 사용자 수가 나온다
+테스트: ReportExportServiceTest

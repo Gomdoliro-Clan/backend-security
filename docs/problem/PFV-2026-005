@@ -1,0 +1,7 @@
+문서폴더에서 미리보기를 할 때 상세 조회와 달리 조직 id를 확인하지 않고 문서 id로만 찾아서 문서 번호만 바꾸면 다른 조직의 문서 제목과 본문을 볼 수 있다
+그래서 미리보기도 로그인한 사용자의 조직 id를 넘기고 DocumentRepository.rendition()에서 organization_id도 같이 확인하게 바꾸었다
+판단 근거: 가장 낮은 READER 권한으로도 되고 다른 조직 문서 내용을 볼 수 있지만 읽기만 가능하다
+확인 경로: DocumentController.preview() -> DocumentService.preview() -> DocumentRepository.rendition()
+공격 전제: 아무 역할로나 로그인하면 된다
+재현: /api/documents/{번호}/preview의 번호만 바꾸면 미래 스튜디오 문서가 보인다
+테스트: DocumentPreviewTest
